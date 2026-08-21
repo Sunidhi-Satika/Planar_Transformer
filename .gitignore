@@ -1,0 +1,7 @@
+# ANSYS AEDT Simulation Mesh & Solver Results (Too large for GitHub >100MB limit)
+*.aedtresults/
+*.aedt.lock
+*.aedtresults.lock
+*.tmp
+*.log
+*.bak
