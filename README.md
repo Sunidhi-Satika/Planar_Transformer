@@ -41,15 +41,14 @@ The design combines a gapped **Ferroxcube E38/8/25 3C97 ferrite core** with a **
 ## 📁 Repository Simulation & Design Files
 
 | File Name | Module / Software | Description |
-| :
-> [!NOTE]
-> **Open-Circuit (No-Load) Simulation Note:**  
-> The included `aluminium.aedt` project contains the master 3D electromagnetic CAD geometry and material definitions. To reproduce Open-Circuit (No-Load) test data yourself, open `aluminium.aedt` in ANSYS Maxwell 3D, set the Secondary excitation to $0\text{ A}$ (Open Circuit), and execute the Eddy Current solver to observe open-circuit magnetizing flux linkage and magnetizing inductance ($L_m = 477.0\,\mu\text{H}$).
-
---- | :--- | :--- |
+| :--- | :--- | :--- |
 | 🔹 **`aluminium.aedt`** | **ANSYS Maxwell 3D** | **3D Electromagnetic Model:** Gapped E38/8/25 core, 10-layer conical helical windings ($L_{11} = 477\,\mu\text{H}$, $k = 0.998$, $L_\sigma = 1.00\,\mu\text{H}$, $\eta = 99.70\%$). |
 | 🔹 **`silicon.aedt`** | **ANSYS Icepak 3D** | **3D CFD Thermal Model:** Forced air cooling with Panasonic ASEN10211 Fan ($2700\text{ RPM}$) + Dual Radian INH40001-15 Heatsinks ($70.0^\circ\text{C}$ peak hotspot). |
 | 🔹 **`planar_transformer_10L_thermal_efficient.kicad_pcb`** | **KiCad 7.0 / 8.0** | **10-Layer Production PCB Layout:** 2 oz copper layers, $2.00\text{ mm}$ trace ribbons, 2D conical stepped via interconnects. |
+
+> [!NOTE]
+> **Open-Circuit (No-Load) Simulation Note:**  
+> The included `aluminium.aedt` project contains the master 3D electromagnetic CAD geometry and material definitions. To reproduce Open-Circuit (No-Load) test data yourself, open `aluminium.aedt` in ANSYS Maxwell 3D, set the Secondary excitation to $0\text{ A}$ (Open Circuit), and execute the Eddy Current solver to observe open-circuit magnetizing flux linkage and magnetizing inductance ($L_m = 477.0\,\mu\text{H}$).
 
 ---
 
