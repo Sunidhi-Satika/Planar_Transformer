@@ -40,9 +40,9 @@ Versus a regular interleaved transformer + external inductor: loss parity, ≈ 1
 
 Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve from the `.aedt` projects (ANSYS Electronics Desktop 2024 R1).
 
-## For the thermal analysis (Fluent)
+## For the thermal / liquid-cooling design (Fluent)
 
-Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
+The geometry, heat loads, coolant temperature and limits are fixed; the cooling concept itself is left open for the thermal engineer to find. Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
 
 ## Reproducing
 

@@ -1,8 +1,12 @@
-# Questions for the thermal analysis
-1. Core hotspot temperature, case A (coolant 65 C)? Is it below 110 C?
-2. Hottest copper trace and its temperature? Is the PCB/potting path (k 1.5 vs air) significant (A vs A0)?
-3. How much does clamping the board overhang to the plate (B) or a top cold plate (C) reduce the core hotspot?
-4. Effective thermal resistance core -> plate and copper -> plate (K/W) from your results.
-5. How sensitive is the answer to the gap-pad k (1.5 / 3 / 6 W/mK) and thickness (0.5 / 0.75 / 1 mm)?
-6. At 85 C coolant (D), do we exceed limits? What max heat could we dissipate at 85 C?
+# What we need from the thermal design
+You are free to choose how the heat is removed. Please find a cooling concept that keeps the core <= 110 C, copper <= 125 C and FR4 <= 130 C
+with 65 C coolant, and tell us how much margin there is at 85 C coolant.
+
+1. Which concept did you choose (heat path, plate/channel design, interface materials) and why?
+2. Resulting core hotspot, hottest copper trace and PCB temperature (results_template.csv + field screenshots).
+3. What is the effective thermal resistance core -> coolant and copper -> coolant (K/W)?
+4. Flow rate, pressure drop and coolant temperature rise your design needs. Is the plate size/shape reasonable for an OBC housing?
+5. How sensitive is the result to interface k and thickness, and to +15 % heat?
+6. Maximum heat your concept can handle at 85 C coolant.
 7. Anything in the STEP geometry that is unrealistic or unclear for meshing?
+8. What extra information do you need from us (envelope, pressure-drop limit, shared plate with other components)?
