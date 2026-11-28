@@ -1,0 +1,15 @@
+{
+ "design": "design_v2: grouped P6|S6, 12 layers x 4 oz, N=12:12, 120 kHz LLC, variable DC link, full bridge",
+ "main_case": {
+  "battery_V": 360,
+  "output_kW": 3.3,
+  "f_sw_kHz": 120,
+  "I_primary_rms_A": 10.68,
+  "I_secondary_rms_A": 10.23,
+  "heat_copper_W": 24.71,
+  "heat_core_W": 6.5,
+  "heat_total_W": 31.21
+ },
+ "uncertainty": "+-15 % on every heat value (coarse mesh, analytic core loss)",
+ "temperature_note": "Maxwell copper loss uses Cu at 20 C; at ~100 C net change est. -5..+5 %. Return copper temperatures and the loss map can be re-run with sigma(T)."
+}

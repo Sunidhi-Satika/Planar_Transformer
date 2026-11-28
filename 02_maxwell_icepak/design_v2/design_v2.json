@@ -1,0 +1,64 @@
+{
+ "name": "design_v2",
+ "description": "Shunt-free grouped P6|S6, 12 layers x 4 oz, 2 turns/layer (N=12:12), 8.0 mm traces, E64/10/50+plate, gap 0.573 mm, d_ps 1.8 mm, 120 kHz, Lr free (4.55 uH), Cr 387 nF",
+ "geometry": {
+  "w_mm": 8.0,
+  "g_mm": 0.4,
+  "pull_mm": 2.5,
+  "end_clear_mm": 1.0,
+  "h_mm": 0.13999999999999999,
+  "t": 2,
+  "seq": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "d_ps_mm": 1.8,
+  "d_pp_mm": 0.12000000000000001,
+  "bias": 0,
+  "lg_mm": 0.5734583724587775,
+  "stag_mm": 0.0,
+  "f_kHz": 120.0
+ },
+ "maxwell_coarse": {
+  "L11_uH": 193.94,
+  "L22_uH": 195.95,
+  "M_uH": 192.67,
+  "Llk_uH": 4.55,
+  "winding_loss_W_at_400V_basis": 19.68,
+  "note": "coarse mesh; optimizer predicted 4.13 uH / 22.4 W"
+ },
+ "q3d": {
+  "C_PS_pF": 86.3,
+  "C_Pcore_pF": 66.2,
+  "C_Score_pF": 67.8,
+  "CM_total_pF": 119.8,
+  "note": "fast run, shunt-free, core as floating conductor"
+ },
+ "converter": {
+  "point_360V_3p3kW": {
+   "Vbus": 356.4,
+   "Ip_rms": 10.68,
+   "Is_rms": 10.23,
+   "Ip_pk": 15.1,
+   "I_zvs": 3.85,
+   "Ptr_W": 31.2,
+   "eff_pct": 99.06
+  },
+  "point_250V": {
+   "Ptr_W": 27.0
+  },
+  "point_450V": {
+   "Ptr_W": 28.2
+  }
+ }
+}

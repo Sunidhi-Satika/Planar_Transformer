@@ -1,0 +1,32 @@
+{
+ "coordinate_system": "origin at centre of E64 footprint; x along 64 mm length, y along 50.8 mm depth, z up (plate side +z); mm",
+ "cold_plate": {
+  "face": "underside of E-core base, plane z=-5.1 mm, x[-32,32], y[-25.4,25.4]",
+  "via": "gap pad 0.75 mm k=3 (Case A)",
+  "plate_temperature_C": 65.0,
+  "alternative": "h=5000 W/m2K to 65 C coolant if plate resolved"
+ },
+ "other_faces": {
+  "type": "adiabatic (sealed) in A and A0; Case E adds natural convection h=5 W/m2K to enclosure air",
+  "radiation": "off"
+ },
+ "limits_C": {
+  "core_hotspot": 110,
+  "copper": 125,
+  "pcb_FR4_continuous": 130
+ },
+ "coolant_cases_C": [
+  65,
+  75,
+  85
+ ],
+ "solver_hint": "steady-state conduction, solid bodies only, volumetric heat per body from bodies.csv, zero contact resistance unless stated",
+ "requested_cases": {
+  "A": "baseline: core-bottom pad only; PCB potted to core (k 1.5)",
+  "A0": "as A but 0.2 mm air between PCB and core (worst case)",
+  "B": "A + board overhang clamped to cold plate via 0.75 mm pad; needs riser/wedge ~5.3 mm modelled as k=200 block",
+  "C": "A + second cold plate on top of core plate (z=+10.2 mm)",
+  "D": "A with coolant 75 C and 85 C",
+  "E": "A with all heat x1.15 and natural convection on exposed faces"
+ }
+}

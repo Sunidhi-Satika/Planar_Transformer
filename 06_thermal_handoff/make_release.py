@@ -1,0 +1,108 @@
+"""Build the thermal hand-off release: bodies.csv, materials.csv, bc.json, operating_point.json, heat_map.png, results template."""
+import json, os
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REL = os.path.join(HERE, "rel_20261128_v1")
+P = json.load(open(os.path.join(HERE, "..", "02_maxwell_icepak", "design_v2", "design_v2_params.json")))
+raw = pd.read_csv(os.path.join(REL, "maxwell_object_loss_raw.csv"))
+raw["ohmic_loss_W"] = pd.to_numeric(raw["ohmic_loss_W"])
+
+A_, F_, C_, WW, WH, LG = 64.0, 50.8, 10.2, 21.8, 5.1, P["lg_mm"]
+W, G, PULL, h, t, ECL = P["w_mm"], P["g_mm"], P["pull_mm"], P["h_mm"], P["t"], P["end_clear_mm"]
+seq = P["seq"]; L = len(seq); PITCH = W + G
+zs = []; zc = 0.0
+for i in range(L):
+    if i > 0:
+        zc += P["d_ps_mm"] if seq[i] != seq[i - 1] else P["d_pp_mm"]
+    zs.append(zc); zc += h
+HS = zc; zb = (WH - HS) / 2; ztop = zb + HS
+core_vol = A_ * F_ * WH * 2 + C_ * F_ * (WH - LG) + 2 * ((A_ / 2 - C_ / 2 - WW) * F_ * WH)
+ylast = F_ / 2 + ECL + W / 2 + (t - 1) * PITCH
+BX = A_ / 2 + 6.0; BY = ylast + W / 2 + 2.0
+ring_vol, ring_z = {}, {}
+for i in range(L):
+    pol = "P" if seq[i] > 0 else "S"
+    for r in range(t):
+        X = C_ / 2 + PULL + W / 2 + r * PITCH; Y = F_ / 2 + ECL + W / 2 + r * PITCH
+        vol = (2 * (X + W / 2) * 2 * (Y + W / 2) - 2 * (X - W / 2) * 2 * (Y - W / 2)) * h
+        nm = "%s_L%d_R%d" % (pol, i + 1, r)
+        ring_vol[nm] = vol; ring_z[nm] = (ztop - zs[i] - h, ztop - zs[i])
+cu_vol = sum(ring_vol.values())
+board_vol = (2 * BX * 2 * BY - (C_ + 0.8) * (F_ + 0.8) - 2 * ((A_ / 2 - C_ / 2 - WW) + 0.8) * (F_ + 0.8)) * HS - cu_vol
+
+Ip, Is = 10.68, 10.23     # A rms at 360 V / 3.3 kW (Twin Builder / Python converter)
+Ip0, Is0 = 9.51, 9.16     # A rms used in the Maxwell run
+fP, fS = (Ip / Ip0) ** 2, (Is / Is0) ** 2
+P_core = 6.5              # W analytic iGSE at 360 V
+
+rows = [("Core", "ferrite_3C97", core_vol, P_core, "analytic iGSE (not simulated in Maxwell)",
+         "E64/10/50 + plate; centre-leg gap %.3f mm at plate side; spread uniformly over volume" % LG)]
+for _, r in raw.iterrows():
+    nm = r["object"]
+    if nm in ring_vol:
+        f = fP if nm.startswith("P") else fS
+        rows.append((nm, "copper", ring_vol[nm], r["ohmic_loss_W"] * f, "Maxwell 3D ohmic loss x (I_op/I_run)^2",
+                     "z %.2f..%.2f mm" % ring_z[nm]))
+rows.append(("PCB_FR4", "FR4_epoxy", board_vol, 0.0, "no heat source",
+             "board with copper cut out; %.1f x %.1f mm, z %.2f..%.2f mm" % (2 * BX, 2 * BY, zb, ztop)))
+df = pd.DataFrame(rows, columns=["body", "material", "volume_mm3", "heat_W", "source", "note"])
+df.insert(4, "heat_W_per_m3", df["heat_W"] / (df["volume_mm3"] * 1e-9))
+df.to_csv(os.path.join(REL, "bodies.csv"), index=False, float_format="%.6g")
+cu = df[df.material == "copper"]
+pri = cu[cu.body.str.startswith("P_")].heat_W.sum(); sec = cu[cu.body.str.startswith("S_")].heat_W.sum()
+tot_cu = pri + sec
+print("copper %.2f W (P %.2f, S %.2f), core %.2f, total %.2f" % (tot_cu, pri, sec, P_core, tot_cu + P_core))
+print("core vol %.0f, board vol %.0f, cu vol %.0f mm3; board %.1f x %.1f mm" % (core_vol, board_vol, cu_vol, 2 * BX, 2 * BY))
+
+mat = [
+ ("copper", 390, 390, 8960, 385, "conductor", "handbook", "loss map computed with Cu at 20 C"),
+ ("ferrite_3C97", 4.0, 4.0, 4800, 750, "core", "typical datasheet-class [VERIFY]", "k 3.5-5 W/mK"),
+ ("FR4_epoxy", 0.30, 0.30, 1850, 1100, "board dielectric", "typical [VERIFY]", "copper is explicit so isotropic 0.3 is fine"),
+ ("gap_pad_core_to_coldplate", 3.0, 3.0, 2500, 1000, "interface pad 0.75 mm", "assumption [VERIFY]", "Case A"),
+ ("potting_between_pcb_and_core", 1.5, 1.5, 1800, 1000, "gap filler ~0.2 mm each side of board", "assumption [VERIFY]", "Case A0 uses air instead"),
+ ("air", 0.026, 0.026, 1.1, 1005, "sealed housing air", "handbook", "natural convection h~5 W/m2K if modelled"),
+ ("coolant_glycol_water", 0.4, 0.4, 1070, 3300, "cold plate fluid", "typical", "only if the plate is resolved"),
+]
+pd.DataFrame(mat, columns=["material", "k_inplane_W_mK", "k_through_W_mK", "density_kg_m3", "cp_J_kgK", "use", "source", "note"]).to_csv(os.path.join(REL, "materials.csv"), index=False)
+
+bc = dict(
+ coordinate_system="origin at centre of E64 footprint; x along 64 mm length, y along 50.8 mm depth, z up (plate side +z); mm",
+ cold_plate=dict(face="underside of E-core base, plane z=-5.1 mm, x[-32,32], y[-25.4,25.4]", via="gap pad 0.75 mm k=3 (Case A)",
+                 plate_temperature_C=65.0, alternative="h=5000 W/m2K to 65 C coolant if plate resolved"),
+ other_faces=dict(type="adiabatic (sealed) in A and A0; Case E adds natural convection h=5 W/m2K to enclosure air", radiation="off"),
+ limits_C=dict(core_hotspot=110, copper=125, pcb_FR4_continuous=130),
+ coolant_cases_C=[65, 75, 85],
+ solver_hint="steady-state conduction, solid bodies only, volumetric heat per body from bodies.csv, zero contact resistance unless stated",
+ requested_cases=dict(
+  A="baseline: core-bottom pad only; PCB potted to core (k 1.5)",
+  A0="as A but 0.2 mm air between PCB and core (worst case)",
+  B="A + board overhang clamped to cold plate via 0.75 mm pad; needs riser/wedge ~5.3 mm modelled as k=200 block",
+  C="A + second cold plate on top of core plate (z=+10.2 mm)",
+  D="A with coolant 75 C and 85 C",
+  E="A with all heat x1.15 and natural convection on exposed faces"))
+json.dump(bc, open(os.path.join(REL, "bc.json"), "w"), indent=1)
+
+op = dict(design="design_v2: grouped P6|S6, 12 layers x 4 oz, N=12:12, 120 kHz LLC, variable DC link, full bridge",
+ main_case=dict(battery_V=360, output_kW=3.3, f_sw_kHz=120, I_primary_rms_A=Ip, I_secondary_rms_A=Is,
+                heat_copper_W=round(tot_cu, 2), heat_core_W=P_core, heat_total_W=round(tot_cu + P_core, 2)),
+ uncertainty="+-15 % on every heat value (coarse mesh, analytic core loss)",
+ temperature_note="Maxwell copper loss uses Cu at 20 C; at ~100 C net change est. -5..+5 %. Return copper temperatures and the loss map can be re-run with sigma(T).")
+json.dump(op, open(os.path.join(REL, "operating_point.json"), "w"), indent=1)
+
+tm = pd.DataFrame({"body": list(df.body), "T_max_C": "", "T_mean_C": "", "T_min_C": "", "comment": ""})
+tm.loc[len(tm)] = ["global_hotspot", "", "", "", "x y z mm and body"]
+tm.to_csv(os.path.join(REL, "results_template.csv"), index=False)
+
+fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [2.2, 1]})
+c = cu.copy(); c["layer"] = c.body.str.extract(r"L(\d+)")[0].astype(int); c["ring"] = c.body.str.extract(r"_(R\d)")[0]
+piv = c.pivot_table(index="layer", columns="ring", values="heat_W")
+piv.plot(kind="bar", ax=ax[0], color=["#c9674a", "#e8b04a"], width=0.8)
+ax[0].set_xlabel("copper layer (1-6 primary, 7-12 secondary)"); ax[0].set_ylabel("heat [W]")
+ax[0].set_title("Heat per trace, 360 V / 3.3 kW"); ax[0].legend(["inner turn R0", "outer turn R1"])
+ax[1].pie([pri, sec, P_core], labels=["primary Cu", "secondary Cu", "core"], autopct="%.1f W", colors=["#c9674a", "#e8b04a", "#6a7f8e"])
+ax[1].set_title("Total %.1f W" % (tot_cu + P_core))
+fig.tight_layout(); fig.savefig(os.path.join(REL, "heat_map.png"), dpi=160)

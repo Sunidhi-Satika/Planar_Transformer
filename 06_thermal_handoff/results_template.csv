@@ -1,0 +1,7 @@
+body,T_max_C,T_mean_C,T_min_C,comment
+core,,,,
+shunt,,,,
+fr4_board,,,,
+cu_ring_P_L1_R0,,,,
+cu_ring_S_L12_R1,,,,
+global_hotspot,,,,x_mm y_mm z_mm
