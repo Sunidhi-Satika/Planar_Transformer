@@ -42,7 +42,7 @@ Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve fr
 
 ## For the thermal / liquid-cooling design (Fluent)
 
-The geometry, heat loads, coolant temperature and limits are fixed; the cooling concept itself is left open for the thermal engineer to find. Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
+The geometry, heat loads, coolant temperature and limits are fixed; the cooling concept, housing and surrounding components are left to the thermal/mechanical engineer. The electrical design must not be changed. Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
 
 ## Reproducing
 

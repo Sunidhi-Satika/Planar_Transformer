@@ -9,4 +9,6 @@ with 65 C coolant, and tell us how much margin there is at 85 C coolant.
 5. How sensitive is the result to interface k and thickness, and to +15 % heat?
 6. Maximum heat your concept can handle at 85 C coolant.
 7. Anything in the STEP geometry that is unrealistic or unclear for meshing?
-8. What extra information do you need from us (envelope, pressure-drop limit, shared plate with other components)?
+8. List every extra component/object you added or assumed (heat, material, position) and the envelope, flow and pressure-drop you chose.
+9. Any request for an electrical change (we will decide; please do not change it yourself).
+10. What extra information do you need from us (envelope, pressure-drop limit, shared plate with other components)?

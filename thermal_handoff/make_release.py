@@ -86,11 +86,16 @@ bc = dict(
   note="a simple reference only, to compare your design against",
   cold_plate_face="underside of core base z=-5.1 mm, 65 C fixed or h=5000 W/m2K",
   pad="0.75 mm, k=3 W/mK", potting="1.5 W/mK around the board (or air)"),
- not_specified_yet=[
-  "mechanical envelope / height limit inside the housing",
-  "allowed pressure drop, pump power, maximum flow rate",
-  "other heat sources sharing the same plate/loop (PFC, bridges, rectifier) and their coolant temperature rise",
-  "mass / cost targets"],
+ ownership="this is also the thermal/mechanical engineer's project: housing, plate, flow, layout and extra components are his to decide",
+ do_not_change="the ELECTRICAL design: core, winding, turns, layers, frequency, resonant tank, operating points and the heat values of the transformer. If a mechanical idea needs an electrical change (e.g. thicker board, different gap, other core), send it back as a request instead of changing it.",
+ other_charger_components_assume_typical_values=dict(
+  note="not designed by us: use typical market values, replace with real parts or your own numbers, and tell us what you used",
+  indicative_loss_W_at_3p3kW_total_charger_loss_about_130_to_200=dict(
+   PFC_stage_switches_and_diodes="40-60", PFC_inductor="15-25", LLC_primary_bridge_SiC_or_GaN="15-25", output_rectifier="15-25",
+   output_filter_inductor_and_caps="5-15", EMI_filter_and_bulk_caps="5-10", control_and_gate_drive="5-10"),
+  coolant="shared loop assumed; temperature rise of the coolant across the charger is for you to estimate from the total loss and flow"),
+ free_to_add="any objects around the transformer (housing, brackets, shielding, neighbouring components, spreaders): give their heat emission or losses and material",
+ envelope_pump_cost="not specified: choose reasonable values for an OBC housing and state them",
  solver_hint="steady-state; conduction in solids is the minimum, conjugate flow in the plate is welcome; no radiation needed")
 json.dump(bc, open(os.path.join(REL, "bc.json"), "w"), indent=1)
 
