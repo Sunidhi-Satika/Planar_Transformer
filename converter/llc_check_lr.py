@@ -1,7 +1,7 @@
 """Does the LLC work with the smaller leakage of the NO-SHUNT design (6.2 uH) at fixed frequency and a variable DC link?
 Compares: v1 with shunt (Lr 9.6 uH) vs no-shunt (Lr 6.2 uH); then tolerance of Lr (+-10 %) and Cr (+-5 %) and a light-load point."""
 import math, sys
-sys.path.insert(0, "../05_optimizer")
+sys.path.insert(0, "../optimizer")
 import llc_sim as s
 import physics as ph
 from spec import MAT

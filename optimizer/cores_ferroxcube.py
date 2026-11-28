@@ -1,5 +1,5 @@
 """Core data copied from Ferroxcube 'Product specifications' sheets (2016), saved in
-04_docs/datasheets_txt. Window width = (B_min - C)/2 using the sheet's B min (conservative).
+the Ferroxcube datasheets. Window width = (B_min - C)/2 using the sheet's B min (conservative).
 E38 B only has a Min value on the sheet (30.23). Pv = datasheet max W/set @100kHz,200mT,100C for 3C97 (120C col).
 """
 CORES = {

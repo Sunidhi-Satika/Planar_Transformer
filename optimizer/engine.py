@@ -15,7 +15,7 @@ CAL_FILE = os.path.join(os.path.dirname(__file__), "calibration.json")
 
 
 def load_cal():
-    """Calibration of the analytic leakage model against the 2D FEM (see calibrate.py)."""
+    """Calibration of the analytic leakage model against the 2D FEM (factors in calibration.json)."""
     if os.path.exists(CAL_FILE):
         return json.load(open(CAL_FILE))
     return dict(K_win=SPEC.K_win, tables={})
@@ -45,7 +45,7 @@ def lr_target(f, spec=SPEC):
 
 def stag_corr(topo, x, cal, which):
     """Empirical FEM-fitted multipliers for lateral stagger x = stagger / group breadth (1-D theory is invalid once groups are offset):
-       which='L'  -> leakage multiplier,  which='FR' -> AC-resistance-factor multiplier.  exp(a1 x + a2 x^2) per stackup, from calibrate.py."""
+       which='L'  -> leakage multiplier,  which='FR' -> AC-resistance-factor multiplier.  exp(a1 x + a2 x^2) per stackup, from calibration.json."""
     tab = cal.get("tables", {})
     c = tab.get(topo) or tab.get("block") or {"L": [0.0, 0.0], "FR": [0.0, 0.0]}
     a1, a2 = c[which]

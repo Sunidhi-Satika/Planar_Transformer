@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = os.path.join(HERE, "rel_20261128_v1")
-P = json.load(open(os.path.join(HERE, "..", "02_maxwell_icepak", "design_v2", "design_v2_params.json")))
+P = json.load(open(os.path.join(HERE, "..", "maxwell_q3d", "design_v2", "design_v2_params.json")))
 raw = pd.read_csv(os.path.join(REL, "maxwell_object_loss_raw.csv"))
 raw["ohmic_loss_W"] = pd.to_numeric(raw["ohmic_loss_W"])
 

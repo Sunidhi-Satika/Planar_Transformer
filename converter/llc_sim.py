@@ -3,7 +3,7 @@ Ideal devices, diode-bridge rectifier, constant-voltage battery, fixed frequency
 T-model of the transformer (n=1): Lk1 = L11-M, Lk2 = L22-M, Lm = M ; ampere-turn balance i_p = i_m + i_s.
 Usage: python llc_sim.py"""
 import math, sys
-sys.path.insert(0, "../05_optimizer")
+sys.path.insert(0, "../optimizer")
 import physics as ph
 from spec import MAT
 from cores_ferroxcube import CORES
