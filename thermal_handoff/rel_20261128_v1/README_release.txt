@@ -14,6 +14,12 @@ FILES
   maxwell_object_loss_raw.csv  raw Maxwell numbers (400 V basis) before scaling to 360 V
   results_template.csv       fill and send back: T_max / T_mean / T_min per body + global hotspot location
 
+SCOPE
+  This is your project too. Please do NOT change the electrical design (core, winding, turns, layers, frequency, resonant tank, operating points,
+  transformer heat values). Everything mechanical/thermal is yours: housing, cold plate, flow, layout, added components. For other charger
+  components assume typical market values (bc.json gives indicative ones) or your own, give their heat/losses, and tell us what you assumed.
+  If a mechanical need would require an electrical change, send it back as a request.
+
 NOTES
   * Heats are electrical estimates, +-15 %. Copper loss comes from a 3D eddy-current solve; core loss is analytic.
   * The board in the STEP is not yet cut to a final outline; the copper rings are simplified (no vias/jogs).
