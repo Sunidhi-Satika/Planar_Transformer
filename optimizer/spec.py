@@ -7,7 +7,7 @@ MU0 = 4e-7*math.pi; EPS0 = 8.854e-12
 
 @dataclass
 class Spec:
-    # ---- converter (400 V-class Indian EV OBC, see 04_docs/DECISIONS.md) ----
+    # ---- converter (400 V-class Indian EV OBC) ----
     P_out: float = 3300.0          # W rated
     Vo_nom: float = 400.0          # V battery nominal (secondary, n=1)
     V_op: float = 400.0            # V rms-equivalent square-wave amplitude used for magnetizing current
@@ -35,7 +35,7 @@ class Spec:
     T_cu: float = 110.0            # C  copper temperature for resistivity (hot coolant worst case)
     T_cool: float = 65.0           # C  glycol-water coolant, worst case (owner answer: cold plate, 65 C)
     T_limit: float = 110.0         # C  core/PCB hot-spot limit (3C97 loss minimum ~100 C; FR-4 Tg>=150 C) [VERIFY]
-    # sealed IP67 on-board unit: heat leaves by CONDUCTION into the cold plate, no air flow.  Lumped resistances [VERIFY in Icepak]
+    # sealed IP67 on-board unit: heat leaves by CONDUCTION into the cold plate, no air flow.  Lumped resistances [VERIFY by CFD]
     R_core_plate: float = 0.30     # K/W  core hot spot -> cold plate (ferrite base 5 mm + 0.75 mm gap pad k~3 W/mK over 64x51 mm)
     R_cu_plate: float = 0.75       # K/W  copper winding -> cold plate (through PCB copper spreading, potting/pad, core base)
     h_conv: float = 40.0           # (unused: kept only for the air-cooled comparison; on-board unit is conduction cooled)
@@ -46,7 +46,7 @@ class Spec:
     min_turn_gap: dict = field(default_factory=lambda: {35e-6:0.15e-3, 70e-6:0.20e-3, 105e-6:0.30e-3, 140e-6:0.40e-3})
     d_pp: float = 0.12e-3          # prepreg between same-winding layers
     stack_margin: float = 0.4e-3   # total vertical clearance stack<->core (both sides) [VERIFY assembly]
-    # ---- model calibration knobs (see calibrate.py) ----
+    # ---- model calibration knobs (see calibration.json) ----
     K_win: float = 1.0             # window-part leakage correction vs 2D FEM
     K_end: float = 0.43            # end-turn leakage multiplier vs window part  [MEASURED in Maxwell 3D, design #1, converged run]
     gap_fringe_c: float = 347.0    # 1/m: fringing gain F = 1 + c*lg  [Maxwell 3D, designs #1 and #2]

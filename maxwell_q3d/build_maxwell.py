@@ -5,7 +5,7 @@ import sys, os, json, math, subprocess, time, csv
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OPT = os.path.join(HERE, "..", "05_optimizer")
+OPT = os.path.join(HERE, "..", "optimizer")
 sys.path.insert(0, OPT)
 import physics as ph
 from spec import SPEC, COPPER

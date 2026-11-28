@@ -27,31 +27,30 @@ Charge-only, liquid-cooled (65 °C coolant cold plate), sealed on-board charger 
 | other points | 250 V ≈ 27 W, 450 V ≈ 28 W |
 | thermal | **pending CFD**; own estimate ≈ 20 K rise over coolant (unverified) |
 
-Versus a regular interleaved transformer + external inductor: loss parity, ≈ 15× lower winding capacitance, no external inductor. Full reasoning, every assumption and every result are logged in [`04_docs/DECISIONS.md`](04_docs/DECISIONS.md).
+Versus a regular interleaved transformer + external inductor: loss parity, ≈ 15× lower winding capacitance, no external inductor. Full derivations, assumptions and results are in the detailed report (see the Zenodo DOI above).
 
 ## Repository layout
 
 | folder | content |
 | :-- | :-- |
-| `05_optimizer/` | design-space optimizer (physics, calibration against FEM, Pareto) – start with its `README.md` |
-| `02_maxwell_icepak/` | AEDT scripts (Maxwell 3D build, Q3D, field export/plots), design v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
-| `07_converter/` | LLC time-domain model (Python) and Twin Builder build scripts; solved schematic `projects/twinbuilder_llc_v2.aedt` |
-| `08_report_figures/` | field plots, waveforms, comparisons, Twin Builder schematic |
-| `06_thermal_handoff/` | **thermal CFD hand-off** (see below) |
+| `optimizer/` | design-space optimizer (physics, calibration against FEM, Pareto) – start with its `README.md` |
+| `maxwell_q3d/` | AEDT scripts (Maxwell 3D build, Q3D, thermal export), design v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
+| `converter/` | LLC time-domain model (Python) and Twin Builder build scripts; solved schematic `projects/twinbuilder_llc_v2.aedt` |
+| `thermal_handoff/` | **thermal CFD hand-off** (see below) |
 
 Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve from the `.aedt` projects (ANSYS Electronics Desktop 2024 R1).
 
 ## For the thermal analysis (Fluent)
 
-Everything needed is in [`06_thermal_handoff/rel_20261128_v1/`](06_thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `06_thermal_handoff/results_<date>/`. Protocol: [`06_thermal_handoff/HANDOFF.md`](06_thermal_handoff/HANDOFF.md).
+Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
 
 ## Reproducing
 
 ```text
-python 05_optimizer/run_optimizer.py            # design search
-python 02_maxwell_icepak/build_maxwell.py       # needs ANSYS AEDT (headless)
-python 07_converter/llc_sim.py                  # LLC converter model
-python 06_thermal_handoff/make_release.py       # regenerate the thermal release
+python optimizer/run_optimizer.py            # design search
+python maxwell_q3d/build_maxwell.py       # needs ANSYS AEDT (headless)
+python converter/llc_sim.py                  # LLC converter model
+python thermal_handoff/make_release.py       # regenerate the thermal release
 ```
 
 ## Citation
