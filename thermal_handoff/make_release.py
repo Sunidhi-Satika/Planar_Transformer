@@ -71,19 +71,27 @@ pd.DataFrame(mat, columns=["material", "k_inplane_W_mK", "k_through_W_mK", "dens
 
 bc = dict(
  coordinate_system="origin at centre of E64 footprint; x along 64 mm length, y along 50.8 mm depth, z up (plate side +z); mm",
- cold_plate=dict(face="underside of E-core base, plane z=-5.1 mm, x[-32,32], y[-25.4,25.4]", via="gap pad 0.75 mm k=3 (Case A)",
-                 plate_temperature_C=65.0, alternative="h=5000 W/m2K to 65 C coolant if plate resolved"),
- other_faces=dict(type="adiabatic (sealed) in A and A0; Case E adds natural convection h=5 W/m2K to enclosure air", radiation="off"),
- limits_C=dict(core_hotspot=110, copper=125, pcb_FR4_continuous=130),
- coolant_cases_C=[65, 75, 85],
- solver_hint="steady-state conduction, solid bodies only, volumetric heat per body from bodies.csv, zero contact resistance unless stated",
- requested_cases=dict(
-  A="baseline: core-bottom pad only; PCB potted to core (k 1.5)",
-  A0="as A but 0.2 mm air between PCB and core (worst case)",
-  B="A + board overhang clamped to cold plate via 0.75 mm pad; needs riser/wedge ~5.3 mm modelled as k=200 block",
-  C="A + second cold plate on top of core plate (z=+10.2 mm)",
-  D="A with coolant 75 C and 85 C",
-  E="A with all heat x1.15 and natural convection on exposed faces"))
+ fixed_inputs=dict(
+  geometry="E64/10/50 core, 12-layer winding and board as in assembly.step (do not change)",
+  heat_W="bodies.csv (+-15 %); also run x1.15",
+  coolant_inlet_temperature_C=dict(nominal=65, hot_climate=85),
+  limits_C=dict(core_hotspot=110, copper=125, pcb_FR4_continuous=130),
+  sealed_unit="IP67 housing: no airflow over the transformer; heat leaves by conduction into your cooling system"),
+ free_to_design=[
+  "where the heat leaves: core bottom, core top, board overhang, any combination",
+  "cold plate type, channel layout, flow rate (liquid cooling system as a whole)",
+  "interface materials and thicknesses (gap pad, potting, gap filler), plate material",
+  "extra heat paths: copper/aluminium wedges, clamps, thermal vias, heat spreaders"],
+ starting_point_not_a_requirement=dict(
+  note="a simple reference only, to compare your design against",
+  cold_plate_face="underside of core base z=-5.1 mm, 65 C fixed or h=5000 W/m2K",
+  pad="0.75 mm, k=3 W/mK", potting="1.5 W/mK around the board (or air)"),
+ not_specified_yet=[
+  "mechanical envelope / height limit inside the housing",
+  "allowed pressure drop, pump power, maximum flow rate",
+  "other heat sources sharing the same plate/loop (PFC, bridges, rectifier) and their coolant temperature rise",
+  "mass / cost targets"],
+ solver_hint="steady-state; conduction in solids is the minimum, conjugate flow in the plate is welcome; no radiation needed")
 json.dump(bc, open(os.path.join(REL, "bc.json"), "w"), indent=1)
 
 op = dict(design="design_v2: grouped P6|S6, 12 layers x 4 oz, N=12:12, 120 kHz LLC, variable DC link, full bridge",
