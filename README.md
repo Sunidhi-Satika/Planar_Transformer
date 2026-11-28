@@ -33,11 +33,10 @@ Versus a regular interleaved transformer + external inductor: loss parity, ≈ 1
 
 | folder | content |
 | :-- | :-- |
-| `01_sizing/` | early analytical sizing and sweep scripts |
 | `05_optimizer/` | design-space optimizer (physics, calibration against FEM, Pareto) – start with its `README.md` |
-| `02_maxwell_icepak/` | AEDT scripts (Maxwell 3D build, Q3D, field export/plots), design v1/v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
+| `02_maxwell_icepak/` | AEDT scripts (Maxwell 3D build, Q3D, field export/plots), design v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
 | `07_converter/` | LLC time-domain model (Python) and Twin Builder build scripts; solved schematic `projects/twinbuilder_llc_v2.aedt` |
-| `08_report_figures/` | field plots, waveforms, comparisons, AEDT screenshots |
+| `08_report_figures/` | field plots, waveforms, comparisons, Twin Builder schematic |
 | `06_thermal_handoff/` | **thermal CFD hand-off** (see below) |
 
 Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve from the `.aedt` projects (ANSYS Electronics Desktop 2024 R1).
