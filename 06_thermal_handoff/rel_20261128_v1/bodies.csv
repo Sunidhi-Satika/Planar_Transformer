@@ -1,0 +1,27 @@
+body,material,volume_mm3,heat_W,heat_W_per_m3,source,note
+Core,ferrite_3C97,38150.3,6.5,170379,analytic iGSE (not simulated in Maxwell),E64/10/50 + plate; centre-leg gap 0.573 mm at plate side; spread uniformly over volume
+P_L1_R0,copper,188.16,1.94153,1.03185e+07,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.75..4.89 mm
+P_L1_R1,copper,263.424,0.889404,3.37632e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.75..4.89 mm
+P_L2_R0,copper,188.16,1.62407,8.63134e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.49..4.63 mm
+P_L2_R1,copper,263.424,0.852941,3.2379e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.49..4.63 mm
+P_L3_R0,copper,188.16,1.37042,7.28328e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.23..4.37 mm
+P_L3_R1,copper,263.424,0.871701,3.30912e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 4.23..4.37 mm
+P_L4_R0,copper,188.16,1.30877,6.95564e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.97..4.11 mm
+P_L4_R1,copper,263.424,0.886503,3.36531e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.97..4.11 mm
+P_L5_R0,copper,188.16,1.42948,7.59714e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.71..3.85 mm
+P_L5_R1,copper,263.424,1.00851,3.82847e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.71..3.85 mm
+P_L6_R0,copper,188.16,1.79244,9.52616e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.45..3.59 mm
+P_L6_R1,copper,263.424,1.19315,4.52941e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 3.45..3.59 mm
+S_L7_R0,copper,188.16,1.18788,6.31313e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 1.51..1.65 mm
+S_L7_R1,copper,263.424,1.01556,3.85523e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 1.51..1.65 mm
+S_L8_R0,copper,188.16,0.889339,4.72651e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 1.25..1.39 mm
+S_L8_R1,copper,263.424,0.87046,3.30441e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 1.25..1.39 mm
+S_L9_R0,copper,188.16,0.724911,3.85263e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.99..1.13 mm
+S_L9_R1,copper,263.424,0.754372,2.86372e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.99..1.13 mm
+S_L10_R0,copper,188.16,0.656713,3.49018e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.73..0.87 mm
+S_L10_R1,copper,263.424,0.734747,2.78922e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.73..0.87 mm
+S_L11_R0,copper,188.16,0.634766,3.37354e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.47..0.61 mm
+S_L11_R1,copper,263.424,0.706026,2.68019e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.47..0.61 mm
+S_L12_R0,copper,188.16,0.658426,3.49929e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.21..0.35 mm
+S_L12_R1,copper,263.424,0.712073,2.70314e+06,Maxwell 3D ohmic loss x (I_op/I_run)^2,z 0.21..0.35 mm
+PCB_FR4,FR4_epoxy,20944,0,0,no heat source,"board with copper cut out; 76.0 x 89.6 mm, z 0.21..4.89 mm"

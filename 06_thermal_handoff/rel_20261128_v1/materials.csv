@@ -1,0 +1,8 @@
+material,k_inplane_W_mK,k_through_W_mK,density_kg_m3,cp_J_kgK,use,source,note
+copper,390.0,390.0,8960.0,385,conductor,handbook,loss map computed with Cu at 20 C
+ferrite_3C97,4.0,4.0,4800.0,750,core,typical datasheet-class [VERIFY],k 3.5-5 W/mK
+FR4_epoxy,0.3,0.3,1850.0,1100,board dielectric,typical [VERIFY],copper is explicit so isotropic 0.3 is fine
+gap_pad_core_to_coldplate,3.0,3.0,2500.0,1000,interface pad 0.75 mm,assumption [VERIFY],Case A
+potting_between_pcb_and_core,1.5,1.5,1800.0,1000,gap filler ~0.2 mm each side of board,assumption [VERIFY],Case A0 uses air instead
+air,0.026,0.026,1.1,1005,sealed housing air,handbook,natural convection h~5 W/m2K if modelled
+coolant_glycol_water,0.4,0.4,1070.0,3300,cold plate fluid,typical,only if the plate is resolved

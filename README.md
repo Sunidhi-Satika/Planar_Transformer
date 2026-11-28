@@ -1,93 +1,71 @@
-# 3.3 kW 10-Layer Conical Helical Planar Transformer
-### High-Frequency LLC Resonant Converter Magnetics (420V : 420V, 100 kHz)
+# 3.3 kW Planar LLC Transformer with Integrated Resonant Inductor (EV On-Board Charger)
+### E64/10/50 · 3C97 · 12-layer 4 oz grouped winding · 12:12 turns · 120 kHz · 250–450 V battery
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22043332.svg)](https://doi.org/10.5281/zenodo.22043332)
-[![ANSYS Maxwell](https://img.shields.io/badge/ANSYS_Maxwell-Certified_99.70%25_Efficiency-brightgreen)](https://www.ansys.com/)
-[![ANSYS Icepak](https://img.shields.io/badge/ANSYS_Icepak-70%C2%B0C_Hotspot_Validated-blue)](https://www.ansys.com/)
-[![KiCad PCB](https://img.shields.io/badge/KiCad-10--Layer_2oz_Copper-orange)](https://www.kicad.org/)
+
+> **Status:** design **v2** (this repository) replaces the earlier 10-layer E38 "conical helical" design, which is kept in the git history and in the Zenodo record above. The Zenodo report will be updated to match this design.
 
 ---
 
-## 📌 Project Overview
+## Project goals
 
-This repository contains the simulation source files and 10-layer PCB layout for a high-power-density **3.3 kW Planar Transformer** optimized for electric vehicle On-Board Chargers (OBC) and LLC resonant converters operating at **100 kHz**. 
+Charge-only, liquid-cooled (65 °C coolant cold plate), sealed on-board charger transformer for the Indian EV market (400 V-class battery, 250–450 V, variable DC link, full-bridge LLC). Two niche goals:
 
-The design combines a gapped **Ferroxcube E38/8/25 3C97 ferrite core** with a **10-layer 2 oz heavy copper PCB** implementing a progressive **2D Conical Helical Stepped Winding**.
+1. **Minimise winding-to-winding capacitance** (common-mode noise). All primary layers are grouped on one side of one thick dielectric, all secondary layers on the other.
+2. **Use the transformer's leakage inductance as the LLC resonant inductor** – no external inductor.
 
+## Design v2 at a glance
+
+| item | value |
+| :-- | :-- |
+| core | Ferroxcube E64/10/50 + plate, 3C97, centre-leg gap 0.57 mm |
+| winding | 12 layers × 4 oz (0.14 mm), P6 \| S6 grouped, 2 turns/layer, N = 12:12, 8 mm traces |
+| frequency | 120 kHz, Cr 387 nF |
+| Lm / leakage (Maxwell 3D) | 192.7 µH / 4.55 µH (used as Lr) |
+| winding capacitance (Q3D) | C(P,S) 86 pF, common-mode total ≈ 120 pF |
+| converter, 360 V / 3.3 kW (Twin Builder, Python cross-check) | ZVS on all points, ~31 W transformer loss (≈ 99.06 %) |
+| other points | 250 V ≈ 27 W, 450 V ≈ 28 W |
+| thermal | **pending CFD**; own estimate ≈ 20 K rise over coolant (unverified) |
+
+Versus a regular interleaved transformer + external inductor: loss parity, ≈ 15× lower winding capacitance, no external inductor. Full reasoning, every assumption and every result are logged in [`04_docs/DECISIONS.md`](04_docs/DECISIONS.md).
+
+## Repository layout
+
+| folder | content |
+| :-- | :-- |
+| `01_sizing/` | early analytical sizing and sweep scripts |
+| `05_optimizer/` | design-space optimizer (physics, calibration against FEM, Pareto) – start with its `README.md` |
+| `02_maxwell_icepak/` | AEDT scripts (Maxwell 3D build, Q3D, field export/plots), design v1/v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
+| `07_converter/` | LLC time-domain model (Python) and Twin Builder build scripts; solved schematic `projects/twinbuilder_llc_v2.aedt` |
+| `08_report_figures/` | field plots, waveforms, comparisons, AEDT screenshots |
+| `06_thermal_handoff/` | **thermal CFD hand-off** (see below) |
+
+Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve from the `.aedt` projects (ANSYS Electronics Desktop 2024 R1).
+
+## For the thermal analysis (Fluent)
+
+Everything needed is in [`06_thermal_handoff/rel_20261128_v1/`](06_thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `06_thermal_handoff/results_<date>/`. Protocol: [`06_thermal_handoff/HANDOFF.md`](06_thermal_handoff/HANDOFF.md).
+
+## Reproducing
+
+```text
+python 05_optimizer/run_optimizer.py            # design search
+python 02_maxwell_icepak/build_maxwell.py       # needs ANSYS AEDT (headless)
+python 07_converter/llc_sim.py                  # LLC converter model
+python 06_thermal_handoff/make_release.py       # regenerate the thermal release
 ```
-       +-------------------------------------------------------------+
-       |                  AIR FLOW (2.0 m3/min)                      |
-       |  =======> Panasonic ASEN10211 Axial Fan (2700 RPM)  =======>|
-       +-------------------------------------------------------------+
-                                     |
-                                     v
-       +-------------------------------------------------------------+
-       |   +-----------------------------------------------------+   |
-       |   |      Radian INH40001-15 Heatsink #1 (Left PCB Edge) |   |
-       |   +-----------------------------------------------------+   |
-       |   |                                                     |   |
-       |   |        +-----------------------------------+        |   |
-       |   |        |   Ferroxcube E38 3C97 Core Body   |        |   |
-       |   |        |    Hotspot Location: T = 70°C     |        |   |
-       |   |        +-----------------------------------+        |   |
-       |   |                                                     |   |
-       |   |   +-------------------------------------------------+   |
-       |   |   | Radian INH40001-15 Heatsink #2 (Right PCB Edge) |   |
-       |   +---+-------------------------------------------------+---+
-```
 
----
-
-## 📁 Repository Simulation & Design Files
-
-| File Name | Module / Software | Description |
-| :
-> [!NOTE]
-> **Open-Circuit (No-Load) Simulation Note:**  
-> The included `aluminium.aedt` project contains the master 3D electromagnetic CAD geometry and material definitions. To reproduce Open-Circuit (No-Load) test data yourself, open `aluminium.aedt` in ANSYS Maxwell 3D, set the Secondary excitation to $0\text{ A}$ (Open Circuit), and execute the Eddy Current solver to observe open-circuit magnetizing flux linkage and magnetizing inductance ($L_m = 477.0\,\mu\text{H}$).
-
---- | :--- | :--- |
-| 🔹 **`aluminium.aedt`** | **ANSYS Maxwell 3D** | **3D Electromagnetic Model:** Gapped E38/8/25 core, 10-layer conical helical windings ($L_{11} = 477\,\mu\text{H}$, $k = 0.998$, $L_\sigma = 1.00\,\mu\text{H}$, $\eta = 99.70\%$). |
-| 🔹 **`silicon.aedt`** | **ANSYS Icepak 3D** | **3D CFD Thermal Model:** Forced air cooling with Panasonic ASEN10211 Fan ($2700\text{ RPM}$) + Dual Radian INH40001-15 Heatsinks ($70.0^\circ\text{C}$ peak hotspot). |
-| 🔹 **`planar_transformer_10L_thermal_efficient.kicad_pcb`** | **KiCad 7.0 / 8.0** | **10-Layer Production PCB Layout:** 2 oz copper layers, $2.00\text{ mm}$ trace ribbons, 2D conical stepped via interconnects. |
-
----
-
-## ⚡ Certified Performance Summary
-
-* **Power Rating:** 3.3 kW ($420\text{ V} : 420\text{ V}$, $8.25\text{ A}$ RMS, $100\text{ kHz}$)
-* **Magnetizing Inductance ($L_m$):** $477.0\,\mu\text{H}$ ($N = 5$, $A_L = 630\text{ nH/turn}^2$)
-* **Coupling Coefficient ($k$):** $0.9979 \approx 0.998$
-* **Integrated ZVS Tank Inductance ($L_\sigma$):** $1.00\,\mu\text{H}$ ($390\text{ nH}$ / winding)
-* **Full-Load Efficiency ($\eta$):** **99.70%** ($9.99\text{ W}$ total dissipation)
-* **Peak Hotspot Temperature ($T_{max}$):** **70.0°C** ($\Delta T = 45.0^\circ\text{C}$, $+100^\circ\text{C}$ FR-4 margin)
-
----
-
-## 🚀 Key Engineering Novelties
-
-1. **2D Conical Helical Stepped Winding:** Stepping turn radii inward ($12.8\text{ mm} \rightarrow 6.4\text{ mm}$) reduces vertical copper overlap area by **$> 60\%$**, suppressing intra-winding parasitic capacitance ($C_p$) and eliminating switching ringing.
-2. **Integrated LLC Resonant Tank Inductor ($L_r = 1.00\,\mu\text{H}$):** Tuned leakage flux path eliminates the need for a discrete series inductor.
-3. **10-Layer Heavy Copper Heat Spreader Matrix:** $10 \times 2\text{ oz}$ copper planes ($k_{xy} = 170.8\text{ W/m}\cdot\text{K}$) conduct heat out of the core window to outer edge heatsinks, dropping peak hotspot temp from $140^\circ\text{C} \rightarrow \mathbf{70.0^\circ\text{C}}$.
-
----
-
-## ✒️ Citation & Zenodo Archive
-
-If you use this model or dataset in your research, please cite:
+## Citation
 
 ```bibtex
 @misc{satika2026planar,
-  author       = {Sunidhi Satika},
-  title        = {3.3 kW 10-Layer Conical Helical Planar Transformer Design & FEA Dataset},
-  year         = {2026},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.22043332},
-  url          = {https://doi.org/10.5281/zenodo.22043332}
+  author    = {Sunidhi Satika},
+  title     = {3.3 kW Planar Transformer Design & FEA Dataset},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.22043332},
+  url       = {https://doi.org/10.5281/zenodo.22043332}
 }
 ```
 
-### Author Information
-* **Author:** Sunidhi Satika
-* **Department:** Department of Electrical Engineering
-* **Institution:** Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar)
+**Author:** Sunidhi Satika, Department of Electrical Engineering, IIT Bhubaneswar
