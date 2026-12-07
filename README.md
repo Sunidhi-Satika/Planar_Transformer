@@ -25,7 +25,7 @@ Charge-only, liquid-cooled (65 °C coolant cold plate), sealed on-board charger 
 | winding capacitance (Q3D) | C(P,S) 86 pF, common-mode total ≈ 120 pF |
 | converter, 360 V / 3.3 kW (Twin Builder, Python cross-check) | ZVS on all points, ~31 W transformer loss (≈ 99.06 %) |
 | other points | 250 V ≈ 27 W, 450 V ≈ 28 W |
-| thermal | **pending CFD**; own estimate ≈ 20 K rise over coolant (unverified) |
+| thermal (Fluent, interim, model-only) | winding hotspot 86.6 °C at 65 °C coolant, 106.5 °C at 85 °C, in an aluminium housing with a parallel-fin glycol channel; see [`THERMAL_REPORT.md`](THERMAL_REPORT.md) |
 
 Versus a regular interleaved transformer + external inductor: loss parity, ≈ 15× lower winding capacitance, no external inductor. Full derivations, assumptions and results are in the detailed report (see the Zenodo DOI above).
 
@@ -36,13 +36,21 @@ Versus a regular interleaved transformer + external inductor: loss parity, ≈ 1
 | `optimizer/` | design-space optimizer (physics, calibration against FEM, Pareto) – start with its `README.md` |
 | `maxwell_q3d/` | AEDT scripts (Maxwell 3D build, Q3D, thermal export), design v2 parameters, solved projects in `projects/` (`maxwell_v2.aedt`, `q3d_v2.aedt`), STEP + loss export in `thermal_export/` |
 | `converter/` | LLC time-domain model (Python) and Twin Builder build scripts; solved schematic `projects/twinbuilder_llc_v2.aedt` |
-| `thermal_handoff/` | **thermal CFD hand-off** (see below) |
+| `thermal_handoff/` | thermal CFD hand-off package (inputs for the Fluent work) |
+| `thermal_work/` | Fluent thermal / cooling-system work: mesh builders, solver scripts, case summaries |
 
 Solver result folders (`*.aedtresults`) are not tracked (too large); re-solve from the `.aedt` projects (ANSYS Electronics Desktop 2024 R1).
 
-## For the thermal / liquid-cooling design (Fluent)
+## Thermal / liquid-cooling design (Fluent)
 
-The geometry, heat loads, coolant temperature and limits are fixed; the cooling concept, housing and surrounding components are left to the thermal/mechanical engineer. The electrical design must not be changed. Everything needed is in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/): read `README_release.txt` first, then `QUESTIONS.md`. Fill `results_template.csv`, add temperature-field screenshots, and commit them to a new folder `thermal_handoff/results_<date>/`. Protocol: [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md).
+Done on top of the frozen electrical design, using the package in [`thermal_handoff/rel_20261128_v1/`](thermal_handoff/rel_20261128_v1/). Interim report: [`THERMAL_REPORT.md`](THERMAL_REPORT.md); scripts and per-case results: [`thermal_work/`](thermal_work/).
+
+- Transformer on a bare cold plate: hotspot 118.7 °C, core 116 °C (over the 110 °C limit).
+- With side filler, board-overhang pads, a top lid and a real aluminium housing with a parallel-fin glycol channel: hotspot 86.6 °C (core 79.1 °C) at 65 °C coolant; 106.5 °C (core 99.1 °C) at 85 °C.
+- Whole charger (about 151 W) on one shared plate at 3 L/min: transformer hotspot 88.3 °C at 65 °C, 108.2 °C at 85 °C; coolant rises only 0.86 K.
+- Status: coarse meshes, placeholder losses for the non-transformer parts, no measurement yet. Open items are listed in the report. The thermal repository link and a Zenodo report for this part are still to come.
+
+The original hand-off protocol is kept in [`thermal_handoff/HANDOFF.md`](thermal_handoff/HANDOFF.md) until clean-up.
 
 ## Reproducing
 
