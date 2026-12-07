@@ -1,0 +1,27 @@
+                         cpm_plain    cpm_parallel        cpm_slug cpm_parallel_re cpm_parallel_T8 cpm_parallel_al
+cells                    7.939e+05       7.939e+05       7.939e+05       7.939e+05       7.939e+05       7.939e+05
+option                       plain        parallel            slug    parallel_rev        parallel        parallel
+T_inlet_C                       65              65              65              65              85              65
+heat_W                       151.2           151.2           151.2           151.2           151.2           151.2
+pfc plate max C              80.07           73.31           78.54           74.67           93.27           74.51
+pfc case max C               84.34           77.55           82.78           78.92           97.51           78.77
+pfc Tj est C                 89.34           82.55           87.78           83.92           102.5           83.77
+llc plate max C              78.28           71.62           77.71           72.42           91.56           72.03
+llc case max C                80.1           73.38           79.47           74.21           93.32           73.81
+llc Tj est C                  82.1           75.38           81.47           76.21           95.32           75.81
+rect plate max C             77.34           72.44           77.45           72.95            92.3           73.06
+rect case max C              79.04           74.17           79.15           74.66           94.03           74.79
+rect Tj est C                81.04           76.17           81.15           76.66           96.03           76.79
+L_pfc plate C                74.57           71.92           74.58           70.42           91.74           72.37
+L_out plate C                70.52           70.13           70.52           67.77           89.98           70.35
+xfmr hotspot C               89.12           88.31           89.12           87.11           108.2           89.71
+core max C                   81.84            80.9           81.85           79.67           100.8           82.61
+copper max C                 89.12           88.31           89.12           87.11           108.2           89.71
+lid avg C                    73.07           72.15           73.07           70.89           92.04           73.57
+dp loop Pa                   154.5           218.7           154.5           221.4           168.8           218.7
+coolant dT K                0.8565          0.8565          0.8565          0.8566          0.8564          0.8565
+Q enthalpy W                 151.2           151.2           151.2           151.2           151.2           151.2
+balance err W            -0.001567        0.000132       -0.003884        -0.01452         0.01045       0.0001624
+Q flux in/out W              149.5           151.2           149.5           150.5           151.6           151.2
+Q wet W                      151.2           151.2           151.2           151.2           151.2           151.2
+adiabatic W                      0               0               0               0               0               0

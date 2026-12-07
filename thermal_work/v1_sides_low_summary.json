@@ -1,0 +1,45 @@
+{
+ "tag": "v1_sides_low",
+ "mesh": "variants.msh",
+ "args": {
+  "mesh": "variants.msh",
+  "tag": "v1_sides_low",
+  "T": 65.0,
+  "hs": 1.0,
+  "pad": 0.75,
+  "padk": 3.0,
+  "fill": 0.5,
+  "fillk": 3.0,
+  "sides": "low",
+  "overhang": 0,
+  "top": 0,
+  "lidrise": 5.0,
+  "potting": "potting"
+ },
+ "cooled_walls": [
+  "coldplate",
+  "side_low"
+ ],
+ "Tmax_C": 114.69133909193152,
+ "core_Tmax_C": 111.98970801097153,
+ "copper_Tmax_C": 114.69133909193152,
+ "fr4_Tmax_C": 114.5647463520649,
+ "heat_in_W": 31.214192,
+ "heat_out_W": 31.21419200001484,
+ "flows_W": {
+  "adiabatic": -0.0,
+  "coldplate": 21.08149279047131,
+  "side_low": 10.13269920954353,
+  "side_up": -0.0,
+  "overhang": -0.0,
+  "top": -0.0,
+  "adiabatic:099": -0.0,
+  "adiabatic:100": -0.0,
+  "adiabatic:101": -0.0,
+  "adiabatic:102": -0.0,
+  "overhang:103": -0.0,
+  "overhang:104": -0.0
+ },
+ "flows_raw": "{'adiabatic': {'q_adiabatic': [31.21419200000393, 0], 'q_adiabatic(User Energy Source)': [31.21419200000393], 'q_adiabatic(without-sources)': [0.0]}, 'coldplate': {'q_coldplate': [10.132699209532621, 0], 'q_coldplate(User Energy Source)': [31.21419200000393], 'q_coldplate(without-sources)': [-21.08149279047131]}, 'side_low': {'q_side_low': [21.081492790460402, 0], 'q_side_low(User Energy Source)': [31.21419200000393], 'q_side_low(without-sources)': [-10.13269920954353]}, 'side_up': {'q_side_up': [31.21419200000393, 0], 'q_side_up(User Energy Source)': [31.21419200000393], 'q_side_up(without-sources)': [0.0]}, 'overhang': {'q_overhang': [31.21419200000393, 0], 'q_overhang(User Energy Source)': [31.21419200000393], 'q_overhang(without-sources)': [0.0]}, 'top': {'q_top': [31.21419200000393, 0], 'q_top(User Energy Source)': [31.21419200000393], 'q_top(without-sources)': [0.0]}, 'adiabatic:099': {'q_adiabatic:099': [31.21419200000393, 0], 'q_adiabatic:099(User Energy Source)': [31.21419200000393], 'q_adiabatic:099(without-sources)': [0.0]}, 'adiabatic:100': {'q_adiabatic:100': [31.21419200000393, 0], 'q_adiabatic:100(User Energy Source)': [31.21419200000393], 'q_adiabatic:100(without-sources)': [0.0]}, 'adiabatic:101': {'q_adiabatic:101': [31.21419200000393, 0], 'q_adiabatic:101(User Energy Source)': [31.21419200000393], 'q_adiabatic:101(without-sources)': [0.0]}, 'adiabatic:102': {'q_adiabatic:102': [31.21419200000393, 0], 'q_adiabatic:102(User Energy Source)': [31.21419200000393], 'q_adiabatic:102(without-sources)': [0.0]}, 'overhang:103': {'q_overhang:103': [31.21419200000393, 0], 'q_overhang:103(User Energy Source)': [31.21419200000393], 'q_overhang:103(without-sources)': [0.0]}, 'overhang:104': {'q_overhang:104': [31.21419200000393, 0], 'q_overhang:104(User Energy Source)': [31.21419200000393], 'q_overhang:104(without-sources)': [0.0]}}",
+ "cells": 707952
+}

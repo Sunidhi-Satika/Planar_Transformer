@@ -5,3 +5,19 @@
 *.tmp
 *.log
 *.bak
+
+# thermal work: solver/mesh artefacts, virtualenv, scratch scripts, temporary notes
+thermal_work/venv_pf241/
+thermal_work/__pycache__/
+thermal_work/*.h5
+thermal_work/*.msh
+thermal_work/*.trn
+thermal_work/*.npy
+thermal_work/*_meta.json
+thermal_work/coarse_*.json
+thermal_work/explore*.py
+thermal_work/probe_*.py
+thermal_work/inspect_step.py
+thermal_work/launch_test.py
+thermal_work/cap_test*.py
+THERMAL_SESSION_NOTES.md

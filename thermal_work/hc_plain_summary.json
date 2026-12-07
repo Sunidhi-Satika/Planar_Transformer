@@ -1,0 +1,136 @@
+{
+ "tag": "hc_plain",
+ "mesh": "hcoarse_plain.msh",
+ "option": "plain",
+ "args": {
+  "mesh": "hcoarse_plain.msh",
+  "tag": "hc_plain",
+  "T": 65.0,
+  "hs": 1.0,
+  "lpm": 3.0,
+  "mu": 0.0012,
+  "rho": 1070.0,
+  "cp": 3300.0,
+  "kf": 0.4,
+  "alk": 150.0,
+  "pad": 0.75,
+  "padk": 3.0,
+  "fill": 0.5,
+  "fillk": 3.0
+ },
+ "cells": 739532,
+ "Tmax_C": 89.37609118612244,
+ "core_Tmax_C": 81.9618066741229,
+ "copper_Tmax_C": 89.37609118612244,
+ "fr4_Tmax_C": 89.3626764174586,
+ "lid_Tmax_C": 75.2217058178112,
+ "lid_Tavg_C": 73.20153424328674,
+ "lid_Tmin_C": 71.2805235114314,
+ "base_Tmax_C": 71.5414948014232,
+ "base_Tavg_C": 70.70209350449744,
+ "wall_Tavg_C": 71.41133625589384,
+ "R_core_KpW": 0.5434004722634787,
+ "R_cu_KpW": 0.780929750996676,
+ "Q_in_W": 31.214192,
+ "Q_enthalpy_W": 31.214191999775988,
+ "Q_flux_inlet_outlet_W": 31.214191780721194,
+ "Q_wet_W": 31.21419199981144,
+ "balance_err_W": 2.2401280830308679e-10,
+ "Tb_in_C": 65.0,
+ "Tb_out_C": 65.17680086094464,
+ "dT_coolant_K": 0.17680086094463832,
+ "T_wet_avg_C": 69.94494828642092,
+ "R_film_KpW": 0.1555878126199116,
+ "h_eff_Wm2K": 1048.147200324787,
+ "A_wet_mm2": 6131.999999999999,
+ "dp_total_Pa": 37.48072569824417,
+ "p_in_static_Pa": 41.40785877434677,
+ "mdot_kgps": 0.05350000000000016,
+ "U_in_mps": 0.19230769230769235,
+ "Re_plain_channel": 1292.2705314009663,
+ "Dh_plain_mm": 7.53623188405797,
+ "min_free_area_mm2": 260.0,
+ "U_max_free_mps": 0.19230769230769235,
+ "paths_W": {
+  "adiabatic": 0.0,
+  "wet": 31.21419199981144,
+  "pad_base": 8.096694856219669,
+  "pad_top": 8.955780886819126,
+  "fill_overhang": 9.078036905162408,
+  "fill_side": 5.083679350978935
+ },
+ "paths_signed_W": {
+  "adiabatic": 0.0,
+  "wet": -31.21419199981144,
+  "pad_base": 8.096694856219669,
+  "pad_top": -8.955780886819126,
+  "fill_overhang": 9.078036905162408,
+  "fill_side": -1.7546591292442608,
+  "fill_overhang-shadow": -9.07803690524127,
+  "pad_top-shadow": 8.955780886827512,
+  "pad_base-shadow": -8.096694856191581,
+  "wet-shadow": 31.21419199974758,
+  "fill_side-shadow": 1.75465912929422,
+  "inlet": 7061.999999999996,
+  "outlet": -7093.214191780718
+ },
+ "layer_check": {
+  "pad_base": {
+   "Q_W": 8.096694856219669,
+   "dT_K": -0.6225928008270785,
+   "A_mm2": 3251.199999999984,
+   "k_implied": 3.000000000008788,
+   "k_set": 3.0
+  },
+  "pad_top": {
+   "Q_W": 8.955780886819126,
+   "dT_K": 0.6886519505735578,
+   "A_mm2": 3251.199999999987,
+   "k_implied": 3.0000000000000524,
+   "k_set": 3.0
+  },
+  "fill_side:118": {
+   "Q_W": 3.345794171897784,
+   "dT_K": 0.47621811332879815,
+   "A_mm2": 1170.960000000006,
+   "k_implied": 2.9999999999971574,
+   "k_set": 3.0
+  },
+  "fill_side:119": {
+   "Q_W": 0.07337506821381361,
+   "dT_K": 0.6678231780055626,
+   "A_mm2": 18.312,
+   "k_implied": 2.9999999999994453,
+   "k_set": 3.0
+  },
+  "fill_side:120": {
+   "Q_W": 1.664510110867337,
+   "dT_K": -0.231015628586988,
+   "A_mm2": 1200.864000000005,
+   "k_implied": 3.0000000000404112,
+   "k_set": 3.0
+  },
+  "fill_overhang": {
+   "Q_W": 3.572469828756687,
+   "dT_K": -1.113918353150268,
+   "A_mm2": 534.5199999999999,
+   "k_implied": 3.0000000000011755,
+   "k_set": 3.0
+  },
+  "fill_overhang:123": {
+   "Q_W": 4.845678986504469,
+   "dT_K": -0.7509327597159654,
+   "A_mm2": 1075.48,
+   "k_implied": 2.9999999999928866,
+   "k_set": 3.0
+  },
+  "fill_overhang:124": {
+   "Q_W": 0.6598880899012528,
+   "dT_K": -0.05808017654919695,
+   "A_mm2": 1893.612500000001,
+   "k_implied": 3.0000000000302562,
+   "k_set": 3.0
+  }
+ },
+ "flows_raw": "{'adiabatic': {'q_adiabatic': [31.21419200000043, 0], 'q_adiabatic(User Energy Source)': [31.21419200000043], 'q_adiabatic(without-sources)': [0.0]}, 'wet': {'q_wet': [1.8899015685747145e-10, 0], 'q_wet(User Energy Source)': [31.21419200000043], 'q_wet(without-sources)': [-31.21419199981144]}, 'pad_base': {'q_pad_base': [39.3108868562201, 0], 'q_pad_base(User Energy Source)': [31.21419200000043], 'q_pad_base(without-sources)': [8.096694856219669]}, 'pad_top': {'q_pad_top': [22.258411113181303, 0], 'q_pad_top(User Energy Source)': [31.21419200000043], 'q_pad_top(without-sources)': [-8.955780886819126]}, 'fill_overhang': {'q_fill_overhang': [34.78666182875712, 0], 'q_fill_overhang(User Energy Source)': [31.21419200000043], 'q_fill_overhang(without-sources)': [3.572469828756687]}, 'adiabatic:109': {'q_adiabatic_109': [31.21419200000043, 0], 'q_adiabatic_109(User Energy Source)': [31.21419200000043], 'q_adiabatic_109(without-sources)': [0.0]}, 'adiabatic:110': {'q_adiabatic_110': [31.21419200000043, 0], 'q_adiabatic_110(User Energy Source)': [31.21419200000043], 'q_adiabatic_110(without-sources)': [0.0]}, 'adiabatic:111': {'q_adiabatic_111': [31.21419200000043, 0], 'q_adiabatic_111(User Energy Source)': [31.21419200000043], 'q_adiabatic_111(without-sources)': [0.0]}, 'adiabatic:112': {'q_adiabatic_112': [31.21419200000043, 0], 'q_adiabatic_112(User Energy Source)': [31.21419200000043], 'q_adiabatic_112(without-sources)': [0.0]}, 'adiabatic:113': {'q_adiabatic_113': [31.21419200000043, 0], 'q_adiabatic_113(User Energy Source)': [31.21419200000043], 'q_adiabatic_113(without-sources)': [0.0]}, 'adiabatic:114': {'q_adiabatic_114': [31.21419200000043, 0], 'q_adiabatic_114(User Energy Source)': [31.21419200000043], 'q_adiabatic_114(without-sources)': [0.0]}, 'adiabatic:115': {'q_adiabatic_115': [31.21419200000043, 0], 'q_adiabatic_115(User Energy Source)': [31.21419200000043], 'q_adiabatic_115(without-sources)': [0.0]}, 'adiabatic:116': {'q_adiabatic_116': [31.21419200000043, 0], 'q_adiabatic_116(User Energy Source)': [31.21419200000043], 'q_adiabatic_116(without-sources)': [0.0]}, 'adiabatic:117': {'q_adiabatic_117': [31.21419200000043, 0], 'q_adiabatic_117(User Energy Source)': [31.21419200000043], 'q_adiabatic_117(without-sources)': [0.0]}, 'fill_side:118': {'q_fill_side_118': [27.868397828102648, 0], 'q_fill_side_118(User Energy Source)': [31.21419200000043], 'q_fill_side_118(without-sources)': [-3.345794171897784]}, 'fill_side:119': {'q_fill_side_119': [31.140816931786617, 0], 'q_fill_side_119(User Energy Source)': [31.21419200000043], 'q_fill_side_119(without-sources)': [-0.07337506821381361]}, 'fill_side:120': {'q_fill_side_120': [32.87870211086777, 0], 'q_fill_side_120(User Energy Source)': [31.21419200000043], 'q_fill_side_120(without-sources)': [1.664510110867337]}, 'fill_overhang:123': {'q_fill_overhang_123': [36.0598709865049, 0], 'q_fill_overhang_123(User Energy Source)': [31.21419200000043], 'q_fill_overhang_123(without-sources)': [4.845678986504469]}, 'fill_overhang:124': {'q_fill_overhang_124': [31.874080089901682, 0], 'q_fill_overhang_124(User Energy Source)': [31.21419200000043], 'q_fill_overhang_124(without-sources)': [0.6598880899012528]}, 'fill_overhang-shadow': {'q_fill_overhang_shadow': [27.641722171235042, 0], 'q_fill_overhang_shadow(User Energy Source)': [31.21419200000043], 'q_fill_overhang_shadow(without-sources)': [-3.572469828765388]}, 'pad_top-shadow': {'q_pad_top_shadow': [40.16997288682794, 0], 'q_pad_top_shadow(User Energy Source)': [31.21419200000043], 'q_pad_top_shadow(without-sources)': [8.955780886827512]}, 'pad_base-shadow': {'q_pad_base_shadow': [23.117497143808848, 0], 'q_pad_base_shadow(User Energy Source)': [31.21419200000043], 'q_pad_base_shadow(without-sources)': [-8.096694856191581]}, 'wet-shadow': {'q_wet_shadow': [62.42838399974801, 0], 'q_wet_shadow(User Energy Source)': [31.21419200000043], 'q_wet_shadow(without-sources)': [31.21419199974758]}, 'fill_side:118-shadow': {'q_fill_side_118_shadow': [34.559986171924976, 0], 'q_fill_side_118_shadow(User Energy Source)': [31.21419200000043], 'q_fill_side_118_shadow(without-sources)': [3.345794171924549]}, 'fill_side:119-shadow': {'q_fill_side_119_shadow': [31.287567068214155, 0], 'q_fill_side_119_shadow(User Energy Source)': [31.21419200000043], 'q_fill_side_119_shadow(without-sources)': [0.07337506821372411]}, 'fill_side:120-shadow': {'q_fill_side_120_shadow': [29.54968188915638, 0], 'q_fill_side_120_shadow(User Energy Source)': [31.21419200000043], 'q_fill_side_120_shadow(without-sources)': [-1.664510110844053]}, 'fill_overhang:123-shadow': {'q_fill_overhang_123_shadow': [26.3685130134161, 0], 'q_fill_overhang_123_shadow(User Energy Source)': [31.21419200000043], 'q_fill_overhang_123_shadow(without-sources)': [-4.845678986584333]}, 'fill_overhang:124-shadow': {'q_fill_overhang_124_shadow': [30.55430391010888, 0], 'q_fill_overhang_124_shadow(User Energy Source)': [31.21419200000043], 'q_fill_overhang_124_shadow(without-sources)': [-0.6598880898915485]}, 'inlet': {'q_inlet': [7093.214191999997, 0], 'q_inlet(User Energy Source)': [31.21419200000043], 'q_inlet(without-sources)': [7061.999999999996]}, 'outlet': {'q_outlet': [-7061.999999780717, 0], 'q_outlet(User Energy Source)': [31.21419200000043], 'q_outlet(without-sources)': [-7093.214191780718]}}"
+}

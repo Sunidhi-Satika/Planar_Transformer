@@ -1,0 +1,12 @@
+{
+ "tag": "base_fine",
+ "mesh": "baseline.msh",
+ "T_cool_C": 65.0,
+ "heat_scale": 1.0,
+ "pad_mm": 0.75,
+ "pad_k": 3.0,
+ "potting": "potting",
+ "Tmax_C": 118.6992180862419,
+ "heat_balance": "{'q_cold': [6.02895511292445e-12, 0], 'q_cold(User Energy Source)': [31.21419200000393], 'q_cold(without-sources)': [-31.2141919999979]}",
+ "cells": 707952
+}

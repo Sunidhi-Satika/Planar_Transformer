@@ -1,0 +1,58 @@
+{
+ "tag": "v6_hs115",
+ "mesh": "variants.msh",
+ "args": {
+  "mesh": "variants.msh",
+  "tag": "v6_hs115",
+  "T": 65.0,
+  "hs": 1.15,
+  "pad": 0.75,
+  "padk": 3.0,
+  "fill": 0.5,
+  "fillk": 3.0,
+  "sides": "all",
+  "overhang": 1,
+  "top": 1,
+  "lidrise": 5.0,
+  "potting": "potting"
+ },
+ "cooled_walls": [
+  "coldplate",
+  "side_low",
+  "side_up",
+  "overhang",
+  "top",
+  "overhang:103",
+  "overhang:104"
+ ],
+ "Tmax_C": 85.79248014509363,
+ "core_Tmax_C": 77.5343760286874,
+ "copper_Tmax_C": 85.79248014509363,
+ "fr4_Tmax_C": 85.75724957404634,
+ "heat_in_W": 35.8963208,
+ "heat_out_W": 35.89632079962813,
+ "flows_W": {
+  "adiabatic": -0.0,
+  "coldplate": 7.434575455676986,
+  "side_low": 1.724255118364938,
+  "side_up": 10.67024857267797,
+  "overhang": 4.37539013621529,
+  "top": 4.947120590263605,
+  "adiabatic:099": -0.0,
+  "adiabatic:100": -0.0,
+  "adiabatic:101": -0.0,
+  "adiabatic:102": -0.0,
+  "overhang:103": 5.95491989735835,
+  "overhang:104": 0.7898110290709912
+ },
+ "paths_W": {
+  "adiabatic": 0.0,
+  "coldplate": 7.434575455676986,
+  "side_low": 1.724255118364938,
+  "side_up": 10.67024857267797,
+  "overhang": 11.12012106264463,
+  "top": 4.947120590263605
+ },
+ "flows_raw": "{'adiabatic': {'q_adiabatic': [35.89632079998927, 0], 'q_adiabatic(User Energy Source)': [35.89632079998927], 'q_adiabatic(without-sources)': [0.0]}, 'coldplate': {'q_coldplate': [28.461745344312284, 0], 'q_coldplate(User Energy Source)': [35.89632079998927], 'q_coldplate(without-sources)': [-7.434575455676986]}, 'side_low': {'q_side_low': [34.17206568162433, 0], 'q_side_low(User Energy Source)': [35.89632079998927], 'q_side_low(without-sources)': [-1.724255118364938]}, 'side_up': {'q_side_up': [25.2260722273113, 0], 'q_side_up(User Energy Source)': [35.89632079998927], 'q_side_up(without-sources)': [-10.67024857267797]}, 'overhang': {'q_overhang': [31.520930663773978, 0], 'q_overhang(User Energy Source)': [35.89632079998927], 'q_overhang(without-sources)': [-4.37539013621529]}, 'top': {'q_top': [30.949200209725664, 0], 'q_top(User Energy Source)': [35.89632079998927], 'q_top(without-sources)': [-4.947120590263605]}, 'adiabatic:099': {'q_adiabatic:099': [35.89632079998927, 0], 'q_adiabatic:099(User Energy Source)': [35.89632079998927], 'q_adiabatic:099(without-sources)': [0.0]}, 'adiabatic:100': {'q_adiabatic:100': [35.89632079998927, 0], 'q_adiabatic:100(User Energy Source)': [35.89632079998927], 'q_adiabatic:100(without-sources)': [0.0]}, 'adiabatic:101': {'q_adiabatic:101': [35.89632079998927, 0], 'q_adiabatic:101(User Energy Source)': [35.89632079998927], 'q_adiabatic:101(without-sources)': [0.0]}, 'adiabatic:102': {'q_adiabatic:102': [35.89632079998927, 0], 'q_adiabatic:102(User Energy Source)': [35.89632079998927], 'q_adiabatic:102(without-sources)': [0.0]}, 'overhang:103': {'q_overhang:103': [29.941400902630917, 0], 'q_overhang:103(User Energy Source)': [35.89632079998927], 'q_overhang:103(without-sources)': [-5.95491989735835]}, 'overhang:104': {'q_overhang:104': [35.10650977091828, 0], 'q_overhang:104(User Energy Source)': [35.89632079998927], 'q_overhang:104(without-sources)': [-0.7898110290709912]}}",
+ "cells": 707952
+}

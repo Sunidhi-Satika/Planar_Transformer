@@ -1,0 +1,58 @@
+{
+ "tag": "v6_T85",
+ "mesh": "variants.msh",
+ "args": {
+  "mesh": "variants.msh",
+  "tag": "v6_T85",
+  "T": 85.0,
+  "hs": 1.0,
+  "pad": 0.75,
+  "padk": 3.0,
+  "fill": 0.5,
+  "fillk": 3.0,
+  "sides": "all",
+  "overhang": 1,
+  "top": 1,
+  "lidrise": 5.0,
+  "potting": "potting"
+ },
+ "cooled_walls": [
+  "coldplate",
+  "side_low",
+  "side_up",
+  "overhang",
+  "top",
+  "overhang:103",
+  "overhang:104"
+ ],
+ "Tmax_C": 103.37705426814944,
+ "core_Tmax_C": 96.35472334547092,
+ "copper_Tmax_C": 103.37705426814944,
+ "fr4_Tmax_C": 103.35054865889572,
+ "heat_in_W": 31.214192,
+ "heat_out_W": 31.214191999686726,
+ "flows_W": {
+  "adiabatic": -0.0,
+  "coldplate": 6.534785497264978,
+  "side_low": 1.521281947876223,
+  "side_up": 10.02132812925459,
+  "overhang": 3.834999002787819,
+  "top": 3.383038338968835,
+  "adiabatic:099": -0.0,
+  "adiabatic:100": -0.0,
+  "adiabatic:101": -0.0,
+  "adiabatic:102": -0.0,
+  "overhang:103": 5.223000908487865,
+  "overhang:104": 0.695758175046417
+ },
+ "paths_W": {
+  "adiabatic": 0.0,
+  "coldplate": 6.534785497264978,
+  "side_low": 1.521281947876223,
+  "side_up": 10.02132812925459,
+  "overhang": 9.753758086322101,
+  "top": 3.383038338968835
+ },
+ "flows_raw": "{'adiabatic': {'q_adiabatic': [31.21419200000393, 0], 'q_adiabatic(User Energy Source)': [31.21419200000393], 'q_adiabatic(without-sources)': [0.0]}, 'coldplate': {'q_coldplate': [24.679406502738953, 0], 'q_coldplate(User Energy Source)': [31.21419200000393], 'q_coldplate(without-sources)': [-6.534785497264978]}, 'side_low': {'q_side_low': [29.692910052127708, 0], 'q_side_low(User Energy Source)': [31.21419200000393], 'q_side_low(without-sources)': [-1.521281947876223]}, 'side_up': {'q_side_up': [21.192863870749342, 0], 'q_side_up(User Energy Source)': [31.21419200000393], 'q_side_up(without-sources)': [-10.02132812925459]}, 'overhang': {'q_overhang': [27.379192997216112, 0], 'q_overhang(User Energy Source)': [31.21419200000393], 'q_overhang(without-sources)': [-3.834999002787819]}, 'top': {'q_top': [27.831153661035096, 0], 'q_top(User Energy Source)': [31.21419200000393], 'q_top(without-sources)': [-3.383038338968835]}, 'adiabatic:099': {'q_adiabatic:099': [31.21419200000393, 0], 'q_adiabatic:099(User Energy Source)': [31.21419200000393], 'q_adiabatic:099(without-sources)': [0.0]}, 'adiabatic:100': {'q_adiabatic:100': [31.21419200000393, 0], 'q_adiabatic:100(User Energy Source)': [31.21419200000393], 'q_adiabatic:100(without-sources)': [0.0]}, 'adiabatic:101': {'q_adiabatic:101': [31.21419200000393, 0], 'q_adiabatic:101(User Energy Source)': [31.21419200000393], 'q_adiabatic:101(without-sources)': [0.0]}, 'adiabatic:102': {'q_adiabatic:102': [31.21419200000393, 0], 'q_adiabatic:102(User Energy Source)': [31.21419200000393], 'q_adiabatic:102(without-sources)': [0.0]}, 'overhang:103': {'q_overhang:103': [25.991191091516065, 0], 'q_overhang:103(User Energy Source)': [31.21419200000393], 'q_overhang:103(without-sources)': [-5.223000908487865]}, 'overhang:104': {'q_overhang:104': [30.518433824957512, 0], 'q_overhang:104(User Energy Source)': [31.21419200000393], 'q_overhang:104(without-sources)': [-0.695758175046417]}}",
+ "cells": 707952
+}
