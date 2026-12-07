@@ -1,5 +1,5 @@
 # Stage 3 production solves (whole charger on the shared cold plate), ONE case at a time, 4 cores.
-# Run in your own PowerShell window (not through Claude Code):
+# Run in your own PowerShell window:
 #     cd "C:\IMP\claude kathal\Planar_Transformer\thermal_work"
 #     powershell -ExecutionPolicy Bypass -File .\run_stage3.ps1
 # Each case: about 15-30 min, ~3.5 GB RAM. Close the browser/Steam first. Safe to stop (Ctrl+C) and rerun:
@@ -49,4 +49,4 @@ foreach ($c in $cases) {
 
 $done = $cases | ForEach-Object { $_[0] } | Where-Object { Test-Path "$_`_summary.json" }
 if ($done) { & $py summarize_charger.py @done | Tee-Object -FilePath stage3_table.txt }
-Write-Host "Finished. Table in stage3_table.txt; tell Claude to read it."
+Write-Host "Finished. Table in stage3_table.txt."
